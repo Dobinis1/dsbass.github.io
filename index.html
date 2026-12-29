@@ -4,100 +4,389 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b12">
-<title>DS BASS | Bass Boosted & Remixed</title>
+<meta name="theme-color" content="#050914">
+<title>DS BASS | Feel The Bass</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#080b12;color:#fff;font-family:Arial,sans-serif;line-height:1.6}
-header{padding:22px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #202b40}
-.logo{font-size:27px;font-weight:900;letter-spacing:3px;color:#43a5ff}
-.logo span{color:white}
-nav a{color:#aaa;text-decoration:none;margin-left:20px;font-size:14px}
-.hero{text-align:center;padding:100px 20px 85px;background:radial-gradient(ellipse at center,#12345c 0%,#080b12 65%)}
-.hero h1{font-size:clamp(48px,10vw,90px);font-weight:900;letter-spacing:5px;text-shadow:0 0 30px #168cff}
-.hero h1 span{color:#42a5ff}
-.hero p{color:#b8c5d8;font-size:18px;margin:12px auto 28px}
-.btn{display:inline-block;background:#168cff;color:white;padding:13px 28px;border-radius:8px;text-decoration:none;font-weight:bold;box-shadow:0 0 20px #168cff55}
-section{padding:65px 8%;max-width:1100px;margin:auto}
-h2{text-align:center;font-size:30px;margin-bottom:30px}
-h2 span{color:#42a5ff}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.card{background:#111a29;border:1px solid #243b5a;padding:28px;border-radius:14px;text-align:center}
-.card .symbol{font-size:38px}
-.card h3{color:#52adff;margin:12px 0}
-.card p{color:#aab7ca;font-size:14px}
-.about{color:#b8c5d8;text-align:center;max-width:750px;margin:auto}
-.about strong{color:#fff}
-.stats{display:flex;justify-content:center;gap:45px;flex-wrap:wrap;margin-top:30px;text-align:center}
-.stats strong{display:block;color:#48aaff;font-size:25px}
-.stats small{color:#8999af}
-footer{text-align:center;padding:30px;border-top:1px solid #202b40;color:#8190a4;font-size:13px}
-footer b{color:#42a5ff}
-@media(max-width:600px){header{padding:17px 5%}nav a{margin-left:10px;font-size:12px}.hero{padding:75px 15px}section{padding:48px 6%}}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #050914;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+header {
+  padding: 20px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #14243c;
+  background: #080e1b;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #42a5ff;
+}
+
+.logo span { color: white; }
+
+nav a {
+  color: #aab8cc;
+  text-decoration: none;
+  margin-left: 20px;
+  font-size: 14px;
+}
+
+nav a:hover { color: #42a5ff; }
+
+.hero {
+  position: relative;
+  text-align: center;
+  padding: 100px 20px 90px;
+  background:
+    radial-gradient(ellipse at center,
+    #123b70 0%, #09152a 38%, #050914 75%);
+  overflow: hidden;
+}
+
+.hero h1 {
+  font-size: clamp(52px, 11vw, 95px);
+  font-weight: 900;
+  letter-spacing: 6px;
+  text-shadow: 0 0 35px #168cff99;
+}
+
+.hero h1 span { color: #42a5ff; }
+
+.hero .subtitle {
+  color: #b8c5d8;
+  font-size: 19px;
+  margin-top: 10px;
+}
+
+.tagline {
+  color: #42a5ff;
+  letter-spacing: 3px;
+  font-size: 13px;
+  font-weight: bold;
+  margin-top: 24px;
+}
+
+.btn {
+  display: inline-block;
+  background: linear-gradient(135deg,#087cff,#1234c9);
+  color: white;
+  padding: 14px 30px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 30px;
+  box-shadow: 0 0 25px #168cff55;
+  transition: .3s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 35px #168cffaa;
+}
+
+/* EQUALIZER */
+
+.equalizer {
+  height: 75px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  margin: 35px auto 0;
+}
+
+.equalizer span {
+  width: 5px;
+  height: 15px;
+  border-radius: 5px;
+  background: linear-gradient(#68d8ff,#087cff);
+  box-shadow: 0 0 12px #168cff;
+  animation: bass 0.8s ease-in-out infinite alternate;
+}
+
+.equalizer span:nth-child(2n) { animation-duration: .5s; }
+.equalizer span:nth-child(3n) { animation-duration: 1s; }
+.equalizer span:nth-child(4n) { animation-duration: .65s; }
+
+@keyframes bass {
+  from { transform: scaleY(.3); }
+  to { transform: scaleY(3.5); }
+}
+
+/* SECTIONS */
+
+section {
+  padding: 70px 8%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+h2 {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 35px;
+}
+
+h2 span { color: #42a5ff; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+}
+
+.card {
+  background: linear-gradient(145deg,#101d32,#080e1b);
+  border: 1px solid #1c3c62;
+  padding: 30px 22px;
+  border-radius: 14px;
+  text-align: center;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: #42a5ff;
+  box-shadow: 0 0 25px #168cff22;
+}
+
+.symbol {
+  font-size: 42px;
+  margin-bottom: 8px;
+}
+
+.card h3 {
+  color: #52adff;
+  margin: 12px 0;
+}
+
+.card p {
+  color: #aab7ca;
+  font-size: 14px;
+}
+
+.about {
+  color: #b8c5d8;
+  text-align: center;
+  max-width: 750px;
+  margin: auto;
+}
+
+.about strong { color: white; }
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 45px;
+  flex-wrap: wrap;
+  margin-top: 35px;
+  text-align: center;
+}
+
+.stats strong {
+  display: block;
+  color: #48aaff;
+  font-size: 25px;
+}
+
+.stats small { color: #8999af; }
+
+.final-message {
+  text-align: center;
+  padding: 55px 15px;
+  background: radial-gradient(ellipse,#102b50,#050914 70%);
+}
+
+.final-message h2 {
+  font-size: clamp(22px,5vw,36px);
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+.final-message span { color: #42a5ff; }
+
+footer {
+  text-align: center;
+  padding: 30px;
+  border-top: 1px solid #202b40;
+  color: #8190a4;
+  font-size: 13px;
+}
+
+footer b { color: #42a5ff; }
+
+@media(max-width:600px) {
+  header { padding: 17px 5%; }
+  nav a { margin-left: 10px; font-size: 12px; }
+  .hero { padding: 75px 15px; }
+  section { padding: 50px 6%; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">DS <span>BASS</span></div>
-<nav>
-<a href="#music">Music</a>
-<a href="#about">About</a>
-</nav>
+  <div class="logo">DS <span>BASS</span></div>
+  <nav>
+    <a href="#music">Music</a>
+    <a href="#about">About</a>
+  </nav>
 </header>
 
 <div class="hero">
-<h1>DS <span>BASS</span></h1>
-<p>Bass Boosted & Remixed</p>
-<p>Feel the bass. Experience the sound.</p>
-<a class="btn" href="https://www.youtube.com/results?search_query=DS+BASS+Bass+Boosted+Remixed" target="_blank">EXPLORE MUSIC ↗</a>
+
+  <h1>DS <span>BASS</span></h1>
+
+  <p class="subtitle">Bass Boosted & Remixed</p>
+
+  <div class="tagline">
+    TURN UP THE BASS. FEEL THE DIFFERENCE.
+  </div>
+
+  <div class="equalizer">
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+  </div>
+
+  <a class="btn"
+     href="#music">
+     EXPLORE OUR SOUND ↓
+  </a>
+
 </div>
 
 <section id="music">
-<h2>Explore <span>Our Sound</span></h2>
-<div class="cards">
-<div class="card">
-<div class="symbol">🔊</div>
-<h3>Bass Boosted</h3>
-<p>Deep bass, powerful sound and music that hits different.</p>
-</div>
-<div class="card">
-<div class="symbol">🎧</div>
-<h3>Music Remixes</h3>
-<p>Fresh versions of music with a unique sound.</p>
-</div>
-<div class="card">
-<div class="symbol">🔥</div>
-<h3>Slowed & Reverb</h3>
-<p>Different moods, different vibes and a new listening experience.</p>
-</div>
-</div>
+
+  <h2>Explore <span>Our Sound</span></h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="symbol">🔊</div>
+      <h3>Bass Boosted</h3>
+      <p>Deep bass, powerful sound and music that hits different.</p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">🎧</div>
+      <h3>Music Remixes</h3>
+      <p>Fresh versions of music with a unique sound.</p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">🔥</div>
+      <h3>Slowed & Reverb</h3>
+      <p>Different moods, different vibes and a new listening experience.</p>
+    </div>
+
+  </div>
+
 </section>
 
 <section id="about">
-<h2>About <span>DS BASS</span></h2>
-<div class="about">
-<p>DS BASS started with a simple idea.</p>
-<br>
-<p>One day, while listening to music from other creators, I noticed that many tracks were missing something important: <strong>deep, powerful bass.</strong></p>
-<br>
-<p>I started experimenting with music, adjusting bass levels and trying different sounds.</p>
-<br>
-<p>What started as something to do in my free time slowly became a passion for music and sound experimentation.</p>
-<br>
-<p><strong>It started with curiosity. It grew with experimentation.</strong></p>
-<div class="stats">
-<div><strong>DS</strong><small>Our identity</small></div>
-<div><strong>BASS</strong><small>Our sound</small></div>
-<div><strong>∞</strong><small>Our creativity</small></div>
-</div>
-</div>
+
+  <h2>About <span>DS BASS</span></h2>
+
+  <div class="about">
+
+    <p>DS BASS started with a simple idea.</p>
+    <br>
+
+    <p>
+      One day, while listening to music from other creators,
+      I noticed that many tracks were missing something important:
+      <strong>deep, powerful bass.</strong>
+    </p>
+    <br>
+
+    <p>
+      I started experimenting with music, adjusting bass levels
+      and trying different sounds.
+    </p>
+    <br>
+
+    <p>
+      What started as something to do in my free time
+      slowly became a passion for music and sound experimentation.
+    </p>
+    <br>
+
+    <p>
+      <strong>
+        It started with curiosity.
+        It grew with experimentation.
+      </strong>
+    </p>
+
+    <div class="stats">
+      <div>
+        <strong>DS</strong>
+        <small>Our identity</small>
+      </div>
+
+      <div>
+        <strong>BASS</strong>
+        <small>Our sound</small>
+      </div>
+
+      <div>
+        <strong>∞</strong>
+        <small>Our creativity</small>
+      </div>
+    </div>
+
+  </div>
+
 </section>
 
+<div class="final-message">
+  <h2>TURN UP THE BASS.<br>
+  <span>FEEL THE DIFFERENCE.</span></h2>
+
+  <div class="equalizer">
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+  </div>
+</div>
+
 <footer>
-<p><b>DS BASS</b> — Bass Boosted & Remixed</p>
-<p>Feel the Bass. Live the Sound. 🔊</p>
-<p>© 2026 DS BASS</p>
+  <p><b>DS BASS</b> — Bass Boosted & Remixed</p>
+  <p>Feel the Bass. Live the Sound. 🔊</p>
+  <p>© 2026 DS BASS</p>
 </footer>
 
 </body>
